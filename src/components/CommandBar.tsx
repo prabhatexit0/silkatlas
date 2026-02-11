@@ -11,9 +11,10 @@ import type { Location } from "../data/locations";
 
 interface CommandBarProps {
   onSelect: (location: Location) => void;
+  hasSelection?: boolean;
 }
 
-export function CommandBar({ onSelect }: CommandBarProps): JSX.Element {
+export function CommandBar({ onSelect, hasSelection }: CommandBarProps): JSX.Element {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -71,13 +72,14 @@ export function CommandBar({ onSelect }: CommandBarProps): JSX.Element {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="fixed top-5 left-1/2 -translate-x-1/2 z-50
+        className={`fixed top-5 left-1/2 -translate-x-1/2 z-50
           bg-parchment/95 backdrop-blur-sm border border-gold/40
-          rounded-xl px-6 py-2.5 font-serif text-ink-light
+          rounded-xl px-4 py-2.5 sm:px-6 font-serif text-ink-light
           shadow-lg hover:border-gold hover:shadow-xl
-          transition-all cursor-pointer"
+          transition-all cursor-pointer
+          ${hasSelection ? "max-sm:hidden" : ""}`}
       >
-        <span className="flex items-center gap-3">
+        <span className="flex items-center gap-2 sm:gap-3">
           <svg
             width="16"
             height="16"
@@ -89,8 +91,8 @@ export function CommandBar({ onSelect }: CommandBarProps): JSX.Element {
             <circle cx="11" cy="11" r="8" />
             <path d="M21 21l-4.35-4.35" />
           </svg>
-          Search ancient cities...
-          <kbd className="text-xs bg-parchment-dark px-1.5 py-0.5 rounded border border-gold/30 font-sans">
+          <span className="max-sm:sr-only">Search ancient cities...</span>
+          <kbd className="hidden sm:inline text-xs bg-parchment-dark px-1.5 py-0.5 rounded border border-gold/30 font-sans">
             Ctrl+K
           </kbd>
         </span>
@@ -99,7 +101,7 @@ export function CommandBar({ onSelect }: CommandBarProps): JSX.Element {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh]">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[5vh] sm:pt-[12vh]">
       <div
         className="absolute inset-0 bg-ink/30 backdrop-blur-sm"
         onClick={() => {
@@ -108,8 +110,8 @@ export function CommandBar({ onSelect }: CommandBarProps): JSX.Element {
           setResults([]);
         }}
       />
-      <div className="relative w-full max-w-lg bg-parchment border border-gold/50 rounded-2xl shadow-2xl overflow-hidden">
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-gold/20">
+      <div className="relative w-full max-w-lg mx-3 sm:mx-auto bg-parchment border border-gold/50 rounded-2xl shadow-2xl overflow-hidden">
+        <div className="flex items-center gap-3 px-4 py-3 sm:px-5 sm:py-4 border-b border-gold/20">
           <svg
             width="20"
             height="20"
@@ -134,16 +136,28 @@ export function CommandBar({ onSelect }: CommandBarProps): JSX.Element {
           {isPending && (
             <div className="w-4 h-4 border-2 border-gold/30 border-t-gold rounded-full animate-spin" />
           )}
-          <kbd
-            className="text-xs bg-parchment-dark px-1.5 py-0.5 rounded border border-gold/30 font-sans text-ink-light cursor-pointer"
+          <button
+            className="shrink-0 flex items-center justify-center w-7 h-7 sm:w-auto sm:h-auto sm:px-1.5 sm:py-0.5 rounded-lg sm:rounded bg-parchment-dark border border-gold/30 text-ink-light cursor-pointer"
             onClick={() => {
               setOpen(false);
               setQuery("");
               setResults([]);
             }}
+            aria-label="Close search"
           >
-            ESC
-          </kbd>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              className="sm:hidden"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+            <kbd className="hidden sm:inline text-xs font-sans">ESC</kbd>
+          </button>
         </div>
 
         {results.length > 0 && (

@@ -17,7 +17,7 @@ export function ContextSidebar({
 
   return (
     <div
-      className="fixed top-0 right-0 h-full w-96 z-40
+      className="fixed top-0 right-0 h-full w-full sm:w-96 z-40
         bg-parchment/95 backdrop-blur-md border-l border-gold/30
         shadow-2xl overflow-y-auto
         animate-[slideIn_0.3s_ease-out]"

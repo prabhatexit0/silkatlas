@@ -56,7 +56,7 @@ export function MapView(): JSX.Element {
         <ContextLayers visible={showLayers} />
       </Map>
 
-      <CommandBar onSelect={handleSelect} />
+      <CommandBar onSelect={handleSelect} hasSelection={selected !== null} />
 
       {/* Layers toggle */}
       <div className="fixed bottom-6 left-6 z-30">
