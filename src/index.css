@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --font-serif: "Playfair Display", "Georgia", serif;
+  --font-body: "Crimson Text", "Georgia", serif;
+  --color-parchment: #f5f0e1;
+  --color-parchment-dark: #e8dcc8;
+  --color-ink: #2c1810;
+  --color-ink-light: #5c4033;
+  --color-gold: #b8860b;
+  --color-gold-light: #daa520;
+  --color-sepia: #704214;
+  --color-sea: #4a7c8f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
